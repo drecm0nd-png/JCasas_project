@@ -9,6 +9,8 @@
   overflow-y: auto;
   padding: clamp(0.75rem, 4vw, 2rem);
   background: rgb(0 0 0 / 48%);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
 .modal {
@@ -22,7 +24,14 @@
   background: var(--color-superficie);
   box-shadow: var(--sombra-suave);
   color: var(--color-texto);
+}
+
+.modal--rise {
   animation: modal-subir 280ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.modal--drop {
+  animation: modal-bajar 280ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
 @keyframes modal-subir {
@@ -37,8 +46,21 @@
   }
 }
 
+@keyframes modal-bajar {
+  from {
+    opacity: 0;
+    transform: translateY(-2rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .modal {
+  .modal--rise,
+  .modal--drop {
     animation: none;
   }
 }

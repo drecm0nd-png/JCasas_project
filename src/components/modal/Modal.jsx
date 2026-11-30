@@ -7,6 +7,7 @@ function Modal({
   title,
   children,
   closeLabel = "Cerrar ventana",
+  animation = "rise",
 }) {
   const tituloId = useId();
 
@@ -30,7 +31,7 @@ function Modal({
   return (
     <div className="modal__fondo" onMouseDown={handleBackdropClick}>
       <section
-        className="modal"
+        className={`modal modal--${animation}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby={title ? tituloId : undefined}
