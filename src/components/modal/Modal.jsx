@@ -22,6 +22,37 @@ function Modal({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose]);
 
+  useEffect(() => {
+    if (!isOpen) return undefined;
+
+    const scrollY = window.scrollY;
+    const bodyStyles = {
+      overflow: document.body.style.overflow,
+      position: document.body.style.position,
+      top: document.body.style.top,
+      left: document.body.style.left,
+      width: document.body.style.width,
+    };
+    const rootOverflow = document.documentElement.style.overflow;
+    const isMobile = window.matchMedia("(max-width: 800px)").matches;
+
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+
+    if (isMobile) {
+      document.body.style.position = "fixed";
+      document.body.style.top = `-${scrollY}px`;
+      document.body.style.left = "0";
+      document.body.style.width = "100%";
+    }
+
+    return () => {
+      document.documentElement.style.overflow = rootOverflow;
+      Object.assign(document.body.style, bodyStyles);
+      if (isMobile) window.scrollTo(0, scrollY);
+    };
+  }, [isOpen]);
+
   if (!isOpen) return null;
 
   function handleBackdropClick(event) {
