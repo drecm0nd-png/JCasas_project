@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import Landing from "../pages/landing/Landing";
 import Login from "../pages/login/Login";
+import SignUp from "../pages/signup/SignUp";
 import RouteSkeleton from "./skeletons/RouteSkeleton";
 import RouteTransition from "./RouteTransition";
 
@@ -15,6 +16,14 @@ function AppRoutes() {
           element={
             <RouteTransition>
               <Login />
+            </RouteTransition>
+          }
+        />
+        <Route
+          path="/registro"
+          element={
+            <RouteTransition>
+              <SignUp />
             </RouteTransition>
           }
         />
