@@ -3,14 +3,16 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import Landing from "../pages/landing/Landing";
 import Login from "../pages/login/Login";
 import SignUp from "../pages/signup/SignUp";
+import Dashboard from "../pages/dashboard/Dashboard";
 import RouteSkeleton from "./skeletons/RouteSkeleton";
 import RouteTransition from "./RouteTransition";
 
-function AppRoutes() {
+function AppRoutes({ home }) {
   return (
     <Suspense fallback={<RouteSkeleton />}>
       <Routes>
-        <Route path="/" element={<Landing />} />
+        <Route path="/" element={home ?? <Landing />} />
+        <Route path="/inicio" element={<Landing />} />
         <Route
           path="/login"
           element={
@@ -24,6 +26,14 @@ function AppRoutes() {
           element={
             <RouteTransition>
               <SignUp />
+            </RouteTransition>
+          }
+        />
+        <Route
+          path="/dashboard"
+          element={
+            <RouteTransition>
+              <Dashboard />
             </RouteTransition>
           }
         />

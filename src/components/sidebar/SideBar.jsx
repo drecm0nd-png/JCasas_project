@@ -8,6 +8,7 @@ import {
   FaUser,
   FaXmark,
 } from "react-icons/fa6";
+import { Link } from "react-router-dom";
 import logo from "../../assets/img/logo.png";
 import "./sidebar.css";
 
@@ -29,6 +30,7 @@ function SideBar({
   usuario = "",
   activeItem = "Inicio",
   onLogout,
+  navigationItems = opciones,
 }) {
   const [menuAbierto, setMenuAbierto] = useState(false);
   const esAdmin = role === "admin" || role === "administrador";
@@ -61,13 +63,13 @@ function SideBar({
         className={`sidebar${menuAbierto ? " sidebar--abierto" : ""}`}
         aria-label="Barra lateral"
       >
-        <a className="sidebar__marca" href="#inicio" onClick={cerrarMenu}>
+        <Link className="sidebar__marca" to="/" onClick={cerrarMenu}>
           <img className="sidebar__logo" src={logo} alt="" />
           <span className="sidebar__marca-texto">
             <strong>JC Casas</strong>
             <small>Restaurante</small>
           </span>
-        </a>
+        </Link>
 
         <div className="sidebar__seccion">Navegación</div>
         <nav
@@ -75,20 +77,27 @@ function SideBar({
           id="navegacion-sidebar"
           aria-label="Navegación del panel"
         >
-          {opciones
+          {navigationItems
             .filter(({ soloAdmin }) => !soloAdmin || esAdmin)
-            .map(({ nombre, href, Icono }) => (
-              <a
-                className={`sidebar__enlace${activeItem === nombre ? " sidebar__enlace--activo" : ""}`}
-                href={href}
-                key={nombre}
-                aria-current={activeItem === nombre ? "page" : undefined}
-                onClick={cerrarMenu}
-              >
-                <Icono className="sidebar__icono" aria-hidden="true" />
-                <span>{nombre}</span>
-              </a>
-            ))}
+            .map(({ nombre, href, Icono }) => {
+              const LinkComponent = href.startsWith("/") ? Link : "a";
+              const destination = href.startsWith("/")
+                ? { to: href }
+                : { href };
+
+              return (
+                <LinkComponent
+                  className={`sidebar__enlace${activeItem === nombre ? " sidebar__enlace--activo" : ""}`}
+                  {...destination}
+                  key={nombre}
+                  aria-current={activeItem === nombre ? "page" : undefined}
+                  onClick={cerrarMenu}
+                >
+                  <Icono className="sidebar__icono" aria-hidden="true" />
+                  <span>{nombre}</span>
+                </LinkComponent>
+              );
+            })}
         </nav>
 
         <div className="sidebar__pie">
