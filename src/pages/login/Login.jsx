@@ -64,9 +64,9 @@ function Login() {
             <a className="login__ayuda" href="#recuperar-contrasena">
               ¿Olvidaste tu contraseña?
             </a>
-            <a className="login__ayuda" href="#crear-cuenta">
+            <Link className="login__ayuda" to="/registro">
               ¿No tienes una cuenta?
-            </a>
+            </Link>
             <Link className="login__ayuda login__volver--movil" to="/">
               <FaArrowLeft aria-hidden="true" />
               <span>Volver al inicio</span>

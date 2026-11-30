@@ -162,6 +162,12 @@
   color: var(--color-texto-secundario);
   cursor: pointer;
   transform: translateY(-50%);
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.login__alternar-contrasena:hover {
+  background: var(--color-boton-hover);
+  color: var(--color-fondo);
 }
 
 .login__alternar-contrasena:focus-visible {
