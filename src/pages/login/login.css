@@ -38,11 +38,6 @@
   display: none;
 }
 
-.login__ayuda.login__volver--movil {
-  align-items: center;
-  gap: 0.4rem;
-}
-
 .login__volver:hover,
 .login__volver:focus-visible {
   background-color: var(--color-boton);
@@ -193,8 +188,35 @@
   text-underline-offset: 0.15em;
 }
 
+.login__recuperar-enlace {
+  padding: 0;
+  background: transparent;
+  color: var(--color-texto-secundario);
+  font-size: var(--tamano-texto-pequeno);
+  font-weight: var(--peso-descripcion);
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.login__recuperar-enlace:hover:not(:disabled) {
+  background: transparent;
+  color: var(--color-boton-hover);
+}
+
 .login__ayuda:hover {
   color: var(--color-boton-hover);
+}
+
+.login__recuperacion > p {
+  margin-bottom: 0.85rem;
+  color: var(--color-texto-secundario);
+  font-size: var(--tamano-texto-pequeno);
+}
+
+.login__recuperacion-enviar {
+  width: 100%;
+  margin-top: 0.25rem;
 }
 
 .login__imagen {
@@ -298,4 +320,5 @@
   .login__ayuda {
     margin-top: 0.15rem;
   }
+
 }

@@ -2,14 +2,20 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FaArrowLeft, FaEye, FaEyeSlash } from "react-icons/fa6";
 import Boton from "../../components/button/Button";
+import Modal from "../../components/modal/Modal";
 import logo from "../../assets/img/logo.png";
 import "./login.css";
 
 function Login() {
   const navigate = useNavigate();
   const [mostrarContrasena, setMostrarContrasena] = useState(false);
+  const [recuperacionAbierta, setRecuperacionAbierta] = useState(false);
 
   function handleSubmit(event) {
+    event.preventDefault();
+  }
+
+  function handleRecuperacionSubmit(event) {
     event.preventDefault();
   }
 
@@ -61,14 +67,18 @@ function Login() {
               text="Iniciar sesión"
               type="submit"
             />
-            <a className="login__ayuda" href="#recuperar-contrasena">
+            <button
+              className="login__ayuda login__recuperar-enlace"
+              type="button"
+              aria-haspopup="dialog"
+              onClick={() => setRecuperacionAbierta(true)}
+            >
               ¿Olvidaste tu contraseña?
-            </a>
+            </button>
             <Link className="login__ayuda" to="/registro">
               ¿No tienes una cuenta?
             </Link>
             <Link className="login__ayuda login__volver--movil" to="/">
-              <FaArrowLeft aria-hidden="true" />
               <span>Volver al inicio</span>
             </Link>
           </form>
@@ -95,6 +105,33 @@ function Login() {
           />
         </header>
       </aside>
+
+      <Modal
+        isOpen={recuperacionAbierta}
+        onClose={() => setRecuperacionAbierta(false)}
+        title="Recuperación de contraseña"
+        animation="drop"
+      >
+        <form className="login__recuperacion" onSubmit={handleRecuperacionSubmit}>
+          <p>Escribe el correo electrónico asociado a tu cuenta.</p>
+          <label className="login__campo" htmlFor="recuperacion-correo">
+            <span>Email - Correo electrónico</span>
+            <input
+              id="recuperacion-correo"
+              name="recoveryEmail"
+              type="email"
+              autoComplete="email"
+              placeholder="micorreo@ejemplo.com"
+              required
+            />
+          </label>
+          <Boton
+            className="login__recuperacion-enviar"
+            text="Enviar correo"
+            type="submit"
+          />
+        </form>
+      </Modal>
     </main>
   );
 }
