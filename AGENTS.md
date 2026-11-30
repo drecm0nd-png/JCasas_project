@@ -36,3 +36,14 @@ SPA; `src/main.jsx` monta React dentro de `BrowserRouter`.
 - `npm run lint`: revisa el código con ESLint.
 - `npm run build`: genera la compilación de producción en `dist/`.
 - `npm run preview`: sirve localmente la compilación generada.
+
+## Continuidad de trabajo
+
+- La ruta `/` muestra el dashboard de menú del día desde `src/App.jsx`; la landing se conserva en `/inicio`. El dashboard también está disponible en `/dashboard`.
+- El dashboard y sus estilos están en `src/pages/dashboard/Dashboard.jsx` y `dashboard.css`. Los datos iniciales y la persistencia local del menú están en `dashboardData.js`; las tarjetas de categoría de solo lectura están en `components/MenuCategoryCard.jsx` y `menu-category-card.css`.
+- El cliente solo consulta el menú. Si `Dashboard` recibe `role="admin"` o `role="administrador"` (también admite `location.state.role`), aparece “Administrar menú”. El modal permite editar, agregar y eliminar opciones y guarda los cambios en `localStorage` con la clave `jc-casas:menu-del-dia`.
+- `src/context/AuthContext.jsx` y `src/hooks/useAuth.js` siguen vacíos; aún no existe una fuente de rol conectada a una sesión. Integrar la asignación de rol antes de considerar terminado el acceso de administrador.
+- El flujo para crear pedidos se pospuso expresamente. No agregar de nuevo la pantalla ni la ruta `/pedido/nuevo` hasta retomar esa etapa.
+- El `SideBar` acepta `navigationItems` para configurar enlaces por pantalla y usa `Link` para rutas internas.
+- En la próxima sesión, continuar con la integración del rol real del administrador y revisar el CRUD del menú. Después, cuando se retome, construir por separado el flujo de pedido del cliente.
+- En este trabajo se ejecutó `git diff --check`; no se ejecutaron build ni pruebas.
